@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N64 Player</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+  #game { width: 100%; aspect-ratio: 4 / 3; margin-top: 1rem; }
+</style>
+</head>
+<body>
+  <h1>N64 Player</h1>
+  <p id="picker">Select a ROM (.z64, .n64, .v64, .zip, .7z): <input type="file" id="file" accept=".z64,.n64,.v64,.zip,.7z"></p>
+  <div id="game"></div>
+
+  <script>
+    document.getElementById('file').addEventListener('change', function (e) {
+      var file = e.target.files[0];
+      if (!file) return;
+
+      document.getElementById('picker').remove();
+
+      window.EJS_player = '#game';
+      window.EJS_core = 'n64';
+      window.EJS_gameName = file.name.replace(/\.[^.]+$/, '');
+      window.EJS_gameUrl = URL.createObjectURL(file);
+      window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+      window.EJS_startOnLoaded = true;
+
+      var s = document.createElement('script');
+      s.src = window.EJS_pathtodata + 'loader.js';
+      document.body.appendChild(s);
+    });
+  </script>
+</body>
+</html>
